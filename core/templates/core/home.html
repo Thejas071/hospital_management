@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 18px;
+        }
+
+        .logout {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .logout button {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .logout button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 24px;
+        }
+
+        .stat-card .count {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .stat-card a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .stat-card a:hover {
+            background: #5a67d8;
+        }
+
+        .actions {
+            text-align: center;
+        }
+
+        .actions h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .action-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .recent-section {
+            margin-top: 40px;
+        }
+
+        .recent-section h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .recent-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .recent-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recent-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .recent-list li:last-child {
+            border-bottom: none;
+        }
+
+        .recent-list a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .recent-list a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Welcome to the Dashboard, {{ user.username }}!</h1>
+    <p>Manage your medical records efficiently</p>
+    <div class="logout">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" style="color: white; text-decoration: none; font-weight: 600; padding: 10px 20px; background: rgba(255,255,255,0.2); border: none; border-radius: 5px; transition: background 0.3s; cursor: pointer;">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Patients</h3>
+            <div class="count">{{ patients|length }}</div>
+            <a href="{% url 'patient_list' %}">View All</a>
+        </div>
+        <div class="stat-card">
+            <h3>Doctors</h3>
+            <div class="count">{{ doctors|length }}</div>
+            <a href="{% url 'doctor_list' %}">View All</a>
+        </div>
+        <div class="stat-card">
+            <h3>Appointments</h3>
+            <div class="count">{{ appointments|length }}</div>
+            <a href="{% url 'appointment_list' %}">View All</a>
+        </div>
+    </div>
+
+    <div class="actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+            <a href="{% url 'patient_create' %}" class="action-btn">Add Patient</a>
+            <a href="{% url 'doctor_create' %}" class="action-btn">Add Doctor</a>
+            <a href="{% url 'appointment_create' %}" class="action-btn">Schedule Appointment</a>
+        </div>
+    </div>
+
+    <div class="recent-section">
+        <h2>Recent Patients</h2>
+        <div class="recent-list">
+            <ul>
+                {% for patient in patients|slice:":5" %}
+                    <li><a href="{% url 'patient_update' patient.pk %}">{{ patient.name }}</a> - {{ patient.phone }}</li>
+                {% empty %}
+                    <li>No patients yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="recent-section">
+        <h2>Recent Doctors</h2>
+        <div class="recent-list">
+            <ul>
+                {% for doctor in doctors|slice:":5" %}
+                    <li><a href="{% url 'doctor_update' doctor.pk %}">{{ doctor.name }}</a> - {{ doctor.specialization }}</li>
+                {% empty %}
+                    <li>No doctors yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="recent-section">
+        <h2>Recent Appointments</h2>
+        <div class="recent-list">
+            <ul>
+                {% for appointment in appointments|slice:":5" %}
+                    <li><a href="{% url 'appointment_update' appointment.pk %}">{{ appointment.patient.name }} with {{ appointment.doctor.name }}</a> - {{ appointment.date }}</li>
+                {% empty %}
+                    <li>No appointments yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

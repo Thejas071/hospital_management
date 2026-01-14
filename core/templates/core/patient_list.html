@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-add {
+            background-color: #1abc9c;
+            color: #fff;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #16a085;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            padding: 15px 18px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #1abc9c;
+        }
+
+        .info {
+            font-size: 15px;
+            color: #333;
+        }
+
+        .actions a {
+            margin-left: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .edit {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        .edit:hover {
+            background-color: #2980b9;
+        }
+
+        .delete {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+        .delete:hover {
+            background-color: #c0392b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #555;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-bar">
+            <h1>Patients</h1>
+            <a href="{% url 'patient_create' %}" class="btn-add">+ Add Patient</a>
+        </div>
+
+        <ul>
+            {% for patient in patients %}
+                <li>
+                    <div class="info">
+                        <strong>{{ patient.name }}</strong> —
+                        Age: {{ patient.age }},
+                        Gender: {{ patient.gender }},
+                        Phone: {{ patient.phone }}
+                    </div>
+
+                    <div class="actions">
+                        <a href="{% url 'patient_update' patient.pk %}" class="edit">Edit</a>
+                        <a href="{% url 'patient_delete' patient.pk %}" class="delete">Delete</a>
+                    </div>
+                </li>
+            {% empty %}
+                <li>No patients found.</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+    </div>
+
+</body>
+</html>

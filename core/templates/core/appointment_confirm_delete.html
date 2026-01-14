@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Appointment</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .delete-box {
+            background: #ffffff;
+            padding: 30px 35px;
+            width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .delete-box h1 {
+            margin-bottom: 15px;
+            color: #c0392b;
+            font-size: 26px;
+        }
+
+        .delete-box p {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-cancel {
+            text-decoration: none;
+            background-color: #7f8c8d;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #636e72;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="delete-box">
+        <h1>Delete Appointment</h1>
+
+        <p>
+            Are you sure you want to delete the appointment for
+            <strong>{{ appointment.patient.name }}</strong>
+            with
+            <strong>{{ appointment.doctor.name }}</strong>
+            on
+            <strong>{{ appointment.date }}</strong>?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button type="submit" class="btn-delete">Yes, Delete</button>
+                <a href="{% url 'appointment_list' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
